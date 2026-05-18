@@ -14,7 +14,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
     <title>OmnesEvent</title>
 
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="/css/style.css?v=2">
 </head>
 
 <body>
@@ -29,14 +29,27 @@ if (session_status() === PHP_SESSION_NONE) {
 
         <?php if(isset($_SESSION["user_id"])) { ?>
 
-            <a href="/evenement/create_event.php">
-                Créer un événement
-            </a>
+<?php
+if ($_SESSION["role"] === "organisateur"
+|| $_SESSION["role"] === "admin") {
+?>
+
+    <a href="http://omnesevent/evenements/create_event.php">
+        Créer un événement
+    </a>
+
+<?php } ?>
 
             <a href="/mes_billets.php">
                 Mes billets
             </a>
+<?php if($_SESSION["role"] == "admin") { ?>
 
+    <a href="http://omnesevent/admin/demandes_organisateurs.php">
+        Demandes
+    </a>
+
+<?php } ?>
             <a href="/deconnexion.php">
                 Déconnexion
             </a>

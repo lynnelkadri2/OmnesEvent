@@ -48,3 +48,109 @@ h2{
 p{
     margin: 10px 30px;
 }
+
+.event-card{
+    background-color: white;
+
+    width: 80%;
+
+    margin: 30px auto;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.event-card h3{
+    margin-bottom: 15px;
+    color: #8b0000;
+}
+
+.event-card a{
+    display: inline-block;
+
+    margin-top: 15px;
+
+    text-decoration: none;
+
+    background-color: #8b0000;
+
+    color: white;
+
+    padding: 10px 20px;
+
+    border-radius: 8px;
+}
+
+.event-card a:hover{
+    background-color: #b30000;
+}
+.event-form{
+    background-color: white;
+
+    width: 60%;
+
+    margin: 40px auto;
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.event-form input,
+.event-form textarea{
+    width: 100%;
+
+    padding: 12px;
+
+    margin-top: 10px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 8px;
+
+    font-size: 16px;
+}
+
+.event-form button{
+    margin-top: 20px;
+
+    background-color: #8b0000;
+
+    color: white;
+
+    border: none;
+
+    padding: 12px 20px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-size: 16px;
+}
+
+.event-form button:hover{
+    background-color: #b30000;
+}
+.event-detail{
+    background-color: white;
+    width: 70%;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.event-detail button{
+    background-color: #8b0000;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}

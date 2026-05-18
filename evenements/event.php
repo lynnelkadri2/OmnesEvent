@@ -10,6 +10,7 @@ if (!isset($_GET["id"])) {
 $id = $_GET["id"];
 
 $sql = "SELECT * FROM events WHERE id = ?";
+
 $stmt = $pdo->prepare($sql);
 
 $stmt->execute([$id]);
@@ -21,37 +22,34 @@ if (!$event) {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="fr">
+<?php include("../includes/header.php"); ?>
 
-<head>
-    <meta charset="UTF-8">
-    <title>Événement</title>
+<div class="event-detail">
 
-    <link rel="stylesheet" href="../css/style.css">
-</head>
+    <h1><?php echo $event["titre"]; ?></h1>
 
-<body>
+    <p><?php echo $event["description"]; ?></p>
 
-<h1><?php echo $event["titre"]; ?></h1>
+    <p>Date : <?php echo $event["date_event"]; ?></p>
 
-<p><?php echo $event["description"]; ?></p>
+    <p>Lieu : <?php echo $event["lieu"]; ?></p>
 
-<p>Date : <?php echo $event["date_event"]; ?></p>
+    <p>Capacité : <?php echo $event["capacite"]; ?></p>
 
-<p>Lieu : <?php echo $event["lieu"]; ?></p>
+    <form action="reserve.php" method="POST">
 
-<p>Capacité : <?php echo $event["capacite"]; ?></p>
-<form action="reserve.php" method="POST">
+        <input 
+        type="hidden" 
+        name="event_id"
+        value="<?php echo $event["id"]; ?>">
 
-    <input type="hidden" name="event_id"
-    value="<?php echo $event["id"]; ?>">
+        <button type="submit">
+            Réserver
+        </button>
 
-    <button type="submit">
-        Réserver
-    </button>
+    </form>
 
-</form>
+</div>
 
 </body>
 </html>

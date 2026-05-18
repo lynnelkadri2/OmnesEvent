@@ -1,9 +1,9 @@
 <?php
 session_start();
-include("config/db.php");
+include("../config/db.php");
 
-if (!isset($_SESSION["user_id"])) {
-    header("Location: connexion.php");
+if (!isset($_SESSION["user_id"]) || $_SESSION["role"] === "participant") {
+    header("Location: ../connexion.php");
     exit();
 }
 
@@ -39,23 +39,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="fr">
-
-<head>
-    <meta charset="UTF-8">
-    <title>Créer un événement</title>
-
-    <link rel="stylesheet" href="css/style.css">
-</head>
-
-<body>
+<?php include("../includes/header.php"); ?>
 
 <h1>Créer un événement</h1>
 
 <p><?php echo $message; ?></p>
 
-<form action="" method="POST">
+<form action="" method="POST" class="event-form">
 
     <input type="text" name="titre" placeholder="Titre" required>
     <br><br>

@@ -16,7 +16,7 @@ $events = $stmt->fetchAll();
 
 <?php if (isset($_SESSION["user_id"])) { ?>
 
-    <p>Bonjour <?php echo $_SESSION["nom"]; ?> 👋</p>
+    <p>Bonjour <?php echo $_SESSION["prenom"]; ?> </p>
 
 <?php } ?>
 
@@ -26,7 +26,7 @@ $events = $stmt->fetchAll();
 
 <?php foreach($events as $event) { ?>
 
-    <div>
+    <div class="event-card">
 
         <h3><?php echo $event["titre"]; ?></h3>
 
@@ -38,8 +38,25 @@ $events = $stmt->fetchAll();
 
         <p>Capacité : <?php echo $event["capacite"]; ?></p>
 
-        <a href="evenement/event.php?id=<?php echo $event["id"]; ?>">
+        <a href="evenements/event.php?id=<?php echo $event["id"]; ?>">
             Voir l'événement
+            <?php
+if (
+    isset($_SESSION["user_id"])
+    &&
+    (
+        $_SESSION["user_id"] == $event["organisateur_id"]
+        ||
+        $_SESSION["role"] == "admin"
+    )
+) {
+?>
+
+    <a href="evenements/delete_event.php?id=<?php echo $event["id"]; ?>">
+        Supprimer
+    </a>
+
+<?php } ?>
         </a>
 
         <hr>

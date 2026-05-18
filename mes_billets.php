@@ -24,17 +24,7 @@ $stmt->execute([$user_id]);
 $billets = $stmt->fetchAll();
 ?>
 
-<!DOCTYPE html>
-<html lang="fr">
-
-<head>
-    <meta charset="UTF-8">
-    <title>Mes billets</title>
-
-    <link rel="stylesheet" href="css/style.css">
-</head>
-
-<body>
+<?php include("includes/header.php"); ?>
 
 <h1>Mes billets</h1>
 

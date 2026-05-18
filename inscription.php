@@ -9,24 +9,39 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $prenom = htmlspecialchars($_POST["prenom"]);
     $email = htmlspecialchars($_POST["email"]);
     $password = password_hash($_POST["password"], PASSWORD_DEFAULT);
+    $role = $_POST["role"];
 
-    $sql = "INSERT INTO users (nom, prenom, email, password) 
-            VALUES (?, ?, ?, ?)";
+    $statut = "valide";
+
+    if ($role === "organisateur") {
+        $statut = "en_attente";
+    }
+
+    $sql = "INSERT INTO users
+    (nom, prenom, email, password, role, statut)
+    VALUES (?, ?, ?, ?, ?, ?)";
 
     $stmt = $pdo->prepare($sql);
-    $stmt->execute([$nom, $prenom, $email, $password]);
 
-    $message = "Inscription réussie";
+    $stmt->execute([
+        $nom,
+        $prenom,
+        $email,
+        $password,
+        $role,
+        $statut
+    ]);
+
     header("Location: connexion.php");
-exit();
+    exit();
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="fr">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inscription</title>
 
     <link rel="stylesheet" href="css/style.css">
@@ -34,26 +49,34 @@ exit();
 
 <body>
 
-    <h1>Inscription</h1>
-    <p><?php echo $message; ?></p>
+<h1>Inscription</h1>
 
-    <form action="" method="POST">
+<p><?php echo $message; ?></p>
 
-        <input type="text" name="nom" placeholder="Nom" required>
-        <br><br>
+<form action="" method="POST">
 
-        <input type="text" name="prenom" placeholder="Prénom" required>
-        <br><br>
+    <input type="text" name="nom" placeholder="Nom" required>
+    <br><br>
 
-        <input type="email" name="email" placeholder="Email" required>
-        <br><br>
+    <input type="text" name="prenom" placeholder="Prénom" required>
+    <br><br>
 
-        <input type="password" name="password" placeholder="Mot de passe" required>
-        <br><br>
+    <input type="email" name="email" placeholder="Email" required>
+    <br><br>
 
-        <button type="submit">S'inscrire</button>
+    <input type="password" name="password" placeholder="Mot de passe" required>
+    <br><br>
 
-    </form>
+    <select name="role" required>
+        <option value="participant">Participant</option>
+        <option value="organisateur">Organisateur</option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">S'inscrire</button>
+
+</form>
 
 </body>
 </html>
