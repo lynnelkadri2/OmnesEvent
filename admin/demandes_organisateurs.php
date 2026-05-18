@@ -88,7 +88,7 @@ $nbParticipants = count($participants);
 
 <?php include("../includes/header.php"); ?>
 
-<h1>Gestion</h1>
+<h1>Espace Admin</h1>
 
 <p>
 Nombre d'organisateurs validés :

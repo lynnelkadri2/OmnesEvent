@@ -71,36 +71,33 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <body>
 
+<?php include("includes/header.php"); ?>
+
 <h1>Inscription</h1>
 
 <p><?php echo $message; ?></p>
 
-<form action="" method="POST">
+<form action="" method="POST" class="auth-form">
 
     <input type="text" name="nom" placeholder="Nom" required>
-    <br><br>
 
     <input type="text" name="prenom" placeholder="Prénom" required>
-    <br><br>
 
     <input type="email" name="email" placeholder="Email" required>
-    <br><br>
 
     <input type="password" name="password" placeholder="Mot de passe" required>
-    <br><br>
 
     <select name="role" required>
         <option value="participant">Participant</option>
         <option value="organisateur">Organisateur</option>
     </select>
 
-    <br><br>
-
     <button type="submit">S'inscrire</button>
+
     <p>
-    Vous avez déjà un compte ?
-    <a href="connexion.php">Connectez-vous</a>
-</p>
+        Vous avez déjà un compte ?
+        <a href="connexion.php">Connectez-vous</a>
+    </p>
 
 </form>
 

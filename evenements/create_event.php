@@ -21,7 +21,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $lieu = htmlspecialchars($_POST["lieu"]);
     $capacite = $_POST["capacite"];
     $categorie = $_POST["categorie"];
-    $association = $_POST["association"];
+
+    if ($_SESSION["role"] === "admin") {
+        $association = $_POST["association"];
+    } else {
+        $association = $_SESSION["association"];
+    }
 
     $organisateur_id = $_SESSION["user_id"];
 
@@ -70,12 +75,23 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <option value="Conférence">Conférence</option>
     </select>
 
-    <select name="association" required>
-        <option value="BDS">BDS</option>
-        <option value="BDE">BDE</option>
-        <option value="Junior Entreprise">Junior Entreprise</option>
-        <option value="Bureau des Conférences">Bureau des Conférences</option>
-    </select>
+    <?php if ($_SESSION["role"] === "admin") { ?>
+
+        <select name="association" required>
+            <option value="BDS">BDS</option>
+            <option value="BDE">BDE</option>
+            <option value="Junior Entreprise">Junior Entreprise</option>
+            <option value="Bureau des Conférences">Bureau des Conférences</option>
+        </select>
+
+    <?php } else { ?>
+
+        <p>
+            Association :
+            <?php echo $_SESSION["association"]; ?>
+        </p>
+
+    <?php } ?>
 
     <button type="submit">Créer</button>
 

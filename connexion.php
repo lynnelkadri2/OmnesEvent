@@ -89,15 +89,20 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <body>
 
+<?php include("includes/header.php"); ?>
+
 <h1>Connexion</h1>
 
 <p><?php echo $message; ?></p>
 
 <?php if ($showParticipantButton) { ?>
 
-    <form action="" method="POST">
+    <form action="" method="POST" class="auth-form">
 
-        <input type="hidden" name="email" value="<?php echo $email; ?>">
+        <input
+        type="hidden"
+        name="email"
+        value="<?php echo $email; ?>">
 
         <button type="submit" name="devenir_participant">
             Continuer en tant que participant
@@ -105,26 +110,32 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     </form>
 
-    <br>
-
 <?php } ?>
 
-<form action="" method="POST" class="event-form">
+<form action="" method="POST" class="auth-form">
 
-    <input type="email" name="email" placeholder="Email" required>
+    <input
+    type="email"
+    name="email"
+    placeholder="Email"
+    required>
 
-    <input type="password" name="password" placeholder="Mot de passe" required>
+    <input
+    type="password"
+    name="password"
+    placeholder="Mot de passe"
+    required>
 
     <button type="submit">
         Se connecter
     </button>
 
-</form>
+    <p>
+        Vous n'avez pas de compte ?
+        <a href="inscription.php">Inscrivez-vous</a>
+    </p>
 
-<p>
-    Vous n'avez pas de compte ?
-    <a href="inscription.php">Inscrivez-vous</a>
-</p>
+</form>
 
 </body>
 </html>
