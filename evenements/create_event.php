@@ -1,8 +1,12 @@
 <?php
 session_start();
+
 include("../config/db.php");
 
-if (!isset($_SESSION["user_id"]) || $_SESSION["role"] === "participant") {
+if (
+    !isset($_SESSION["user_id"])
+    || $_SESSION["role"] === "participant"
+) {
     header("Location: ../connexion.php");
     exit();
 }
@@ -16,13 +20,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $date_event = $_POST["date_event"];
     $lieu = htmlspecialchars($_POST["lieu"]);
     $capacite = $_POST["capacite"];
+    $categorie = $_POST["categorie"];
+    $association = $_POST["association"];
 
     $organisateur_id = $_SESSION["user_id"];
 
     $sql = "INSERT INTO events
-    (titre, description, date_event, lieu, capacite, organisateur_id)
-
-    VALUES (?, ?, ?, ?, ?, ?)";
+    (titre, description, date_event, lieu, capacite, categorie, association, organisateur_id)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
     $stmt = $pdo->prepare($sql);
 
@@ -32,6 +37,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $date_event,
         $lieu,
         $capacite,
+        $categorie,
+        $association,
         $organisateur_id
     ]);
 
@@ -48,19 +55,27 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <form action="" method="POST" class="event-form">
 
     <input type="text" name="titre" placeholder="Titre" required>
-    <br><br>
 
     <textarea name="description" placeholder="Description" required></textarea>
-    <br><br>
 
     <input type="date" name="date_event" required>
-    <br><br>
 
     <input type="text" name="lieu" placeholder="Lieu" required>
-    <br><br>
 
     <input type="number" name="capacite" placeholder="Capacité max" required>
-    <br><br>
+
+    <select name="categorie" required>
+        <option value="Sport">Sport</option>
+        <option value="Soirée">Soirée</option>
+        <option value="Conférence">Conférence</option>
+    </select>
+
+    <select name="association" required>
+        <option value="BDS">BDS</option>
+        <option value="BDE">BDE</option>
+        <option value="Junior Entreprise">Junior Entreprise</option>
+        <option value="Bureau des Conférences">Bureau des Conférences</option>
+    </select>
 
     <button type="submit">Créer</button>
 

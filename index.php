@@ -3,9 +3,28 @@ session_start();
 
 include("config/db.php");
 
-$sql = "SELECT * FROM events ORDER BY date_event ASC";
+$categorie = "Tout";
 
-$stmt = $pdo->query($sql);
+if (isset($_GET["categorie"])) {
+    $categorie = $_GET["categorie"];
+}
+
+if ($categorie === "Tout") {
+
+    $sql = "SELECT * FROM events
+            ORDER BY date_event ASC";
+
+    $stmt = $pdo->query($sql);
+
+} else {
+
+    $sql = "SELECT * FROM events
+            WHERE categorie = ?
+            ORDER BY date_event ASC";
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([$categorie]);
+}
 
 $events = $stmt->fetchAll();
 ?>
@@ -16,11 +35,18 @@ $events = $stmt->fetchAll();
 
 <?php if (isset($_SESSION["user_id"])) { ?>
 
-    <p>Bonjour <?php echo $_SESSION["prenom"]; ?> </p>
+    <p>Bonjour <?php echo $_SESSION["prenom"]; ?> 👋</p>
 
 <?php } ?>
 
-<hr>
+<div class="filters">
+
+    <a href="index.php?categorie=Tout">Tout</a>
+    <a href="index.php?categorie=Sport">Sport</a>
+    <a href="index.php?categorie=Soirée">Soirée</a>
+    <a href="index.php?categorie=Conférence">Conférence</a>
+
+</div>
 
 <h2>Événements à venir</h2>
 
@@ -36,30 +62,37 @@ $events = $stmt->fetchAll();
 
         <p>Lieu : <?php echo $event["lieu"]; ?></p>
 
+        <p>Catégorie : <?php echo $event["categorie"]; ?></p>
+
+        <p>Organisateur : <?php echo $event["association"]; ?></p>
+
         <p>Capacité : <?php echo $event["capacite"]; ?></p>
 
         <a href="evenements/event.php?id=<?php echo $event["id"]; ?>">
             Voir l'événement
-            <?php
-if (
-    isset($_SESSION["user_id"])
-    &&
-    (
-        $_SESSION["user_id"] == $event["organisateur_id"]
-        ||
-        $_SESSION["role"] == "admin"
-    )
-) {
-?>
-
-    <a href="evenements/delete_event.php?id=<?php echo $event["id"]; ?>">
-        Supprimer
-    </a>
-
-<?php } ?>
         </a>
 
-        <hr>
+        <?php
+        if (
+            isset($_SESSION["user_id"])
+            &&
+            (
+                $_SESSION["user_id"] == $event["organisateur_id"]
+                ||
+                $_SESSION["role"] == "admin"
+            )
+        ) {
+        ?>
+
+            <a href="evenements/update_event.php?id=<?php echo $event["id"]; ?>">
+                Modifier
+            </a>
+
+            <a href="evenements/delete_event.php?id=<?php echo $event["id"]; ?>">
+                Supprimer
+            </a>
+
+        <?php } ?>
 
     </div>
 

@@ -46,7 +46,7 @@ if ($_SESSION["role"] === "organisateur"
 <?php if($_SESSION["role"] == "admin") { ?>
 
     <a href="http://omnesevent/admin/demandes_organisateurs.php">
-        Demandes
+        Gestion
     </a>
 
 <?php } ?>

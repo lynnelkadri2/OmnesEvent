@@ -7,6 +7,14 @@ $message = "";
 $showParticipantButton = false;
 $email = "";
 
+if (isset($_GET["success"])) {
+    $message = "Inscription réussie. Vous pouvez maintenant vous connecter.";
+}
+
+if (isset($_GET["attente"])) {
+    $message = "Votre compte organisateur est en attente de validation.";
+}
+
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     if (isset($_POST["devenir_participant"])) {
@@ -15,7 +23,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         $sql = "UPDATE users
                 SET role = 'participant',
-                    statut = 'valide'
+                    statut = 'valide',
+                    association = NULL
                 WHERE email = ?";
 
         $stmt = $pdo->prepare($sql);
@@ -29,13 +38,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $password = $_POST["password"];
 
         $sql = "SELECT * FROM users WHERE email = ?";
-
         $stmt = $pdo->prepare($sql);
         $stmt->execute([$email]);
 
         $user = $stmt->fetch();
 
-        if ($user && $user["statut"] === "en_attente") {
+        if ($user && $user["statut"] === "banni") {
+
+            $message = "Votre compte a été banni en raison de : " . $user["ban_reason"];
+
+        } else if ($user && $user["statut"] === "en_attente") {
 
             $message = "Votre compte organisateur est en attente de validation.";
 
@@ -47,16 +59,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         } else if ($user && password_verify($password, $user["password"])) {
 
             $_SESSION["user_id"] = $user["id"];
-            $_SESSION["prenom"] = $user["prenom"];
             $_SESSION["nom"] = $user["nom"];
+            $_SESSION["prenom"] = $user["prenom"];
             $_SESSION["role"] = $user["role"];
+            $_SESSION["association"] = $user["association"];
 
             header("Location: index.php");
             exit();
 
         } else {
 
-            $message = "Email ou mot de passe incorrect";
+            $message = "Email ou mot de passe incorrect.";
 
         }
     }
@@ -68,9 +81,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-    content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connexion</title>
 
     <link rel="stylesheet" href="css/style.css">
@@ -86,8 +97,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <form action="" method="POST">
 
-        <input type="hidden" name="email"
-        value="<?php echo $email; ?>">
+        <input type="hidden" name="email" value="<?php echo $email; ?>">
 
         <button type="submit" name="devenir_participant">
             Continuer en tant que participant
@@ -99,29 +109,22 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <?php } ?>
 
-<form action="" method="POST">
+<form action="" method="POST" class="event-form">
 
-    <input
-    type="email"
-    name="email"
-    placeholder="Email"
-    required>
+    <input type="email" name="email" placeholder="Email" required>
 
-    <br><br>
-
-    <input
-    type="password"
-    name="password"
-    placeholder="Mot de passe"
-    required>
-
-    <br><br>
+    <input type="password" name="password" placeholder="Mot de passe" required>
 
     <button type="submit">
         Se connecter
     </button>
 
 </form>
+
+<p>
+    Vous n'avez pas de compte ?
+    <a href="inscription.php">Inscrivez-vous</a>
+</p>
 
 </body>
 </html>

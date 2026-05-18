@@ -11,29 +11,51 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $password = password_hash($_POST["password"], PASSWORD_DEFAULT);
     $role = $_POST["role"];
 
-    $statut = "valide";
+    $check = "SELECT * FROM users WHERE email = ?";
+    $stmt = $pdo->prepare($check);
+    $stmt->execute([$email]);
 
-    if ($role === "organisateur") {
-        $statut = "en_attente";
-    }
+    $existingUser = $stmt->fetch();
 
-    $sql = "INSERT INTO users
-    (nom, prenom, email, password, role, statut)
-    VALUES (?, ?, ?, ?, ?, ?)";
+    if ($existingUser && $existingUser["statut"] === "banni") {
 
-    $stmt = $pdo->prepare($sql);
+        $message = "Impossible de créer un compte avec cet email.";
 
-    $stmt->execute([
-        $nom,
-        $prenom,
-        $email,
-        $password,
-        $role,
-        $statut
-    ]);
+    } else if ($existingUser) {
 
-    header("Location: connexion.php");
+        $message = "Un compte existe déjà avec cet email.";
+
+    } else {
+
+        $statut = "valide";
+
+        if ($role === "organisateur") {
+            $statut = "en_attente";
+        }
+
+        $sql = "INSERT INTO users
+        (nom, prenom, email, password, role, statut)
+        VALUES (?, ?, ?, ?, ?, ?)";
+
+        $stmt = $pdo->prepare($sql);
+
+        $stmt->execute([
+            $nom,
+            $prenom,
+            $email,
+            $password,
+            $role,
+            $statut
+        ]);
+
+        if ($role === "organisateur") {
+    header("Location: connexion.php?attente=1");
     exit();
+} else {
+    header("Location: connexion.php?success=1");
+    exit();
+}
+    }
 }
 ?>
 
@@ -75,6 +97,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <br><br>
 
     <button type="submit">S'inscrire</button>
+    <p>
+    Vous avez déjà un compte ?
+    <a href="connexion.php">Connectez-vous</a>
+</p>
 
 </form>
 
