@@ -40,16 +40,16 @@ if ($_SESSION["role"] === "organisateur"
 
 <?php } ?>
 
-            <a href="/mes_billets.php">
-                Mes billets
+            <a href="/profil.php">
+                Profil
             </a>
-<?php if($_SESSION["role"] == "admin") { ?>
+        <?php if($_SESSION["role"] == "admin") { ?>
 
-    <a href="http://omnesevent/admin/demandes_organisateurs.php">
-        Gestion
-    </a>
+            <a href="http://omnesevent/admin/demandes_organisateurs.php">
+                Gestion
+            </a>
 
-<?php } ?>
+        <?php } ?>
             <a href="/deconnexion.php">
                 Déconnexion
             </a>

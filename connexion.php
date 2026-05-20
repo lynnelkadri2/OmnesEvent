@@ -6,88 +6,113 @@ include("config/db.php");
 $message = "";
 $showParticipantButton = false;
 $email = "";
+$blocked = false;
 
-if (isset($_GET["success"])) {
-    $message = "Inscription réussie. Vous pouvez maintenant vous connecter.";
+if (!isset($_SESSION["login_attempts"])) {
+    $_SESSION["login_attempts"] = 0;
 }
 
-if (isset($_GET["attente"])) {
-    $message = "Votre compte organisateur est en attente de validation.";
+if (!isset($_SESSION["blocked_until"])) {
+    $_SESSION["blocked_until"] = 0;
 }
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
+if (time() < $_SESSION["blocked_until"]) {
 
-    if (isset($_POST["devenir_participant"])) {
+    $blocked = true;
+    $remaining = $_SESSION["blocked_until"] - time();
+    $message = "Trop de tentatives ratées. Réessayez dans " . $remaining . " secondes.";
 
-        $email = $_POST["email"];
+} else {
 
-        $sql = "UPDATE users
-                SET role = 'participant',
-                    statut = 'valide',
-                    association = NULL
-                WHERE email = ?";
+    if ($_SESSION["blocked_until"] != 0) {
+        $_SESSION["login_attempts"] = 0;
+        $_SESSION["blocked_until"] = 0;
+    }
 
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute([$email]);
+    if (isset($_GET["success"])) {
+        $message = "Inscription réussie. Vous pouvez maintenant vous connecter.";
+    }
 
-        $message = "Votre compte est maintenant un compte participant. Vous pouvez vous connecter.";
+    if (isset($_GET["attente"])) {
+        $message = "Votre compte organisateur est en attente de validation.";
+    }
 
-    } else {
+    if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-        $email = htmlspecialchars($_POST["email"]);
-        $password = $_POST["password"];
+        if (isset($_POST["devenir_participant"])) {
 
-        $sql = "SELECT * FROM users WHERE email = ?";
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute([$email]);
+            $email = $_POST["email"];
 
-        $user = $stmt->fetch();
+            $sql = "UPDATE users
+                    SET role = 'participant',
+                        statut = 'valide',
+                        association = NULL
+                    WHERE email = ?";
 
-        if ($user && $user["statut"] === "banni") {
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([$email]);
 
-            $message = "Votre compte a été banni en raison de : " . $user["ban_reason"];
-
-        } else if ($user && $user["statut"] === "en_attente") {
-
-            $message = "Votre compte organisateur est en attente de validation.";
-
-        } else if ($user && $user["statut"] === "refuse") {
-
-            $message = "Accès refusé. Votre demande organisateur a été refusée.";
-            $showParticipantButton = true;
-
-        } else if ($user && password_verify($password, $user["password"])) {
-
-            $_SESSION["user_id"] = $user["id"];
-            $_SESSION["nom"] = $user["nom"];
-            $_SESSION["prenom"] = $user["prenom"];
-            $_SESSION["role"] = $user["role"];
-            $_SESSION["association"] = $user["association"];
-
-            header("Location: index.php");
-            exit();
+            $message = "Votre compte est maintenant un compte participant. Vous pouvez vous connecter.";
 
         } else {
 
-            $message = "Email ou mot de passe incorrect.";
+            $email = htmlspecialchars($_POST["email"]);
+            $password = $_POST["password"];
 
+            $sql = "SELECT * FROM users WHERE email = ?";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([$email]);
+
+            $user = $stmt->fetch();
+
+            if ($user && $user["statut"] === "banni") {
+
+                $message = "Votre compte a été banni en raison de : " . $user["ban_reason"];
+
+            } else if ($user && $user["statut"] === "en_attente") {
+
+                $message = "Votre compte organisateur est en attente de validation.";
+
+            } else if ($user && $user["statut"] === "refuse") {
+
+                $message = "Accès refusé. Votre demande organisateur a été refusée.";
+                $showParticipantButton = true;
+
+            } else if ($user && password_verify($password, $user["password"])) {
+
+                $_SESSION["login_attempts"] = 0;
+                $_SESSION["blocked_until"] = 0;
+
+                $_SESSION["user_id"] = $user["id"];
+                $_SESSION["nom"] = $user["nom"];
+                $_SESSION["prenom"] = $user["prenom"];
+                $_SESSION["role"] = $user["role"];
+                $_SESSION["association"] = $user["association"];
+
+                header("Location: index.php");
+                exit();
+
+            } else {
+
+                $_SESSION["login_attempts"]++;
+
+                if ($_SESSION["login_attempts"] >= 3) {
+
+                    $_SESSION["blocked_until"] = time() + 5;
+                    $blocked = true;
+                    $message = "Trop de tentatives ratées. Réessayez dans 5 secondes.";
+
+                } else {
+
+                    $message = "Email ou mot de passe incorrect. Nombre d'essais : "
+                    . $_SESSION["login_attempts"];
+
+                }
+            }
         }
     }
 }
 ?>
-
-<!DOCTYPE html>
-<html lang="fr">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Connexion</title>
-
-    <link rel="stylesheet" href="css/style.css">
-</head>
-
-<body>
 
 <?php include("includes/header.php"); ?>
 
@@ -99,10 +124,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <form action="" method="POST" class="auth-form">
 
-        <input
-        type="hidden"
-        name="email"
-        value="<?php echo $email; ?>">
+        <input type="hidden" name="email" value="<?php echo $email; ?>">
 
         <button type="submit" name="devenir_participant">
             Continuer en tant que participant
@@ -112,30 +134,32 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <?php } ?>
 
-<form action="" method="POST" class="auth-form">
+<?php if (!$blocked) { ?>
 
-    <input
-    type="email"
-    name="email"
-    placeholder="Email"
-    required>
+    <form action="" method="POST" class="auth-form">
 
-    <input
-    type="password"
-    name="password"
-    placeholder="Mot de passe"
-    required>
+        <input type="email" name="email" placeholder="Email" required>
 
-    <button type="submit">
-        Se connecter
-    </button>
+        <input type="password" name="password" placeholder="Mot de passe" required>
 
-    <p>
-        Vous n'avez pas de compte ?
-        <a href="inscription.php">Inscrivez-vous</a>
-    </p>
+        <button type="submit">
+            Se connecter
+        </button>
 
-</form>
+        <p>
+            Vous n'avez pas de compte ?
+            <a href="inscription.php">Inscrivez-vous</a>
+        </p>
+
+    </form>
+
+<?php } ?>
+
+<?php if ($blocked) { ?>
+
+    <meta http-equiv="refresh" content="5;url=connexion.php">
+
+<?php } ?>
 
 </body>
 </html>
