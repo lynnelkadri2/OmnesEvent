@@ -4,27 +4,36 @@ session_start();
 include("config/db.php");
 
 $categorie = "Tout";
+$type = "Tous";
 
 if (isset($_GET["categorie"])) {
     $categorie = $_GET["categorie"];
 }
 
-if ($categorie === "Tout") {
-
-    $sql = "SELECT * FROM events
-            ORDER BY date_event ASC";
-
-    $stmt = $pdo->query($sql);
-
-} else {
-
-    $sql = "SELECT * FROM events
-            WHERE categorie = ?
-            ORDER BY date_event ASC";
-
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute([$categorie]);
+if (isset($_GET["type"])) {
+    $type = $_GET["type"];
 }
+
+$sql = "SELECT * FROM events WHERE 1=1";
+$params = [];
+
+if ($categorie !== "Tout") {
+    $sql .= " AND categorie = ?";
+    $params[] = $categorie;
+}
+
+if ($type === "Gratuit") {
+    $sql .= " AND prix = 0";
+}
+
+if ($type === "Payant") {
+    $sql .= " AND prix > 0";
+}
+
+$sql .= " ORDER BY date_event ASC";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute($params);
 
 $events = $stmt->fetchAll();
 ?>
@@ -35,16 +44,24 @@ $events = $stmt->fetchAll();
 
 <?php if (isset($_SESSION["user_id"])) { ?>
 
-    <p>Bonjour <?php echo $_SESSION["prenom"]; ?> </p>
+    <p>Bonjour <?php echo $_SESSION["prenom"]; ?> 👋</p>
 
 <?php } ?>
 
 <div class="filters">
 
-    <a href="index.php?categorie=Tout">Tout</a>
-    <a href="index.php?categorie=Sport">Sport</a>
-    <a href="index.php?categorie=Soirée">Soirée</a>
-    <a href="index.php?categorie=Conférence">Conférence</a>
+    <a href="index.php?categorie=Tout&type=<?php echo $type; ?>">Tout</a>
+    <a href="index.php?categorie=Sport&type=<?php echo $type; ?>">Sport</a>
+    <a href="index.php?categorie=Soirée&type=<?php echo $type; ?>">Soirée</a>
+    <a href="index.php?categorie=Conférence&type=<?php echo $type; ?>">Conférence</a>
+
+</div>
+
+<div class="filters">
+
+    <a href="index.php?categorie=<?php echo $categorie; ?>&type=Tous">Tous</a>
+    <a href="index.php?categorie=<?php echo $categorie; ?>&type=Gratuit">Gratuit</a>
+    <a href="index.php?categorie=<?php echo $categorie; ?>&type=Payant">Payant</a>
 
 </div>
 
@@ -63,6 +80,17 @@ $events = $stmt->fetchAll();
             <p>Lieu : <?php echo $event["lieu"]; ?></p>
 
             <p>Organisateur : <?php echo $event["association"]; ?></p>
+
+            <p>
+                Prix :
+                <?php
+                if ($event["prix"] == 0) {
+                    echo "Gratuit";
+                } else {
+                    echo $event["prix"] . " €";
+                }
+                ?>
+            </p>
 
             <?php if (isset($_SESSION["user_id"])) { ?>
 

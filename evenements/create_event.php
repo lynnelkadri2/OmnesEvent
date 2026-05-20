@@ -5,9 +5,9 @@ include("../config/db.php");
 
 if (
     !isset($_SESSION["user_id"])
-    || $_SESSION["role"] === "participant"
+    || $_SESSION["role"] !== "organisateur"
 ) {
-    header("Location: ../connexion.php");
+    header("Location: ../index.php");
     exit();
 }
 
@@ -21,12 +21,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $lieu = htmlspecialchars($_POST["lieu"]);
     $capacite = $_POST["capacite"];
     $categorie = $_POST["categorie"];
+    $prix = $_POST["prix"];
 
-    if ($_SESSION["role"] === "admin") {
-        $association = $_POST["association"];
-    } else {
-        $association = $_SESSION["association"];
-    }
+    $association = $_SESSION["association"];
 
     $image = null;
 
@@ -43,8 +40,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $organisateur_id = $_SESSION["user_id"];
 
     $sql = "INSERT INTO events
-    (titre, description, date_event, lieu, capacite, categorie, association, image, organisateur_id)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+    (titre, description, date_event, lieu, capacite, categorie, association, image, prix, organisateur_id)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
     $stmt = $pdo->prepare($sql);
 
@@ -57,6 +54,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $categorie,
         $association,
         $image,
+        $prix,
         $organisateur_id
     ]);
 
@@ -82,26 +80,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <input type="number" name="capacite" placeholder="Capacité max" required>
 
+    <input type="number" name="prix" placeholder="Prix en €" value="0" min="0" step="0.01" required>
+
     <select name="categorie" required>
         <option value="Sport">Sport</option>
         <option value="Soirée">Soirée</option>
         <option value="Conférence">Conférence</option>
     </select>
 
-    <?php if ($_SESSION["role"] === "admin") { ?>
-
-        <select name="association" required>
-            <option value="BDS">BDS</option>
-            <option value="BDE">BDE</option>
-            <option value="Junior Entreprise">Junior Entreprise</option>
-            <option value="Bureau des Conférences">Bureau des Conférences</option>
-        </select>
-
-    <?php } else { ?>
-
-        <p>Association : <?php echo $_SESSION["association"]; ?></p>
-
-    <?php } ?>
+    <p>Association : <?php echo $_SESSION["association"]; ?></p>
 
     <input type="file" name="image" accept="image/*">
 

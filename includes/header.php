@@ -32,12 +32,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
         <?php if(isset($_SESSION["user_id"])) { ?>
 
-            <?php
-            if (
-                $_SESSION["role"] === "organisateur"
-                || $_SESSION["role"] === "admin"
-            ) {
-            ?>
+            <?php if ($_SESSION["role"] === "organisateur") { ?>
 
                 <a href="http://omnesevent/evenements/create_event.php">
                     Créer un événement
