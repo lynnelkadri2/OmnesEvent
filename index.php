@@ -54,45 +54,65 @@ $events = $stmt->fetchAll();
 
     <div class="event-card">
 
-        <h3><?php echo $event["titre"]; ?></h3>
+        <div class="event-left">
 
-        <p><?php echo $event["description"]; ?></p>
+            <h3><?php echo $event["titre"]; ?></h3>
 
-        <p>Date : <?php echo $event["date_event"]; ?></p>
+            <p>Date : <?php echo $event["date_event"]; ?></p>
 
-        <p>Lieu : <?php echo $event["lieu"]; ?></p>
+            <p>Lieu : <?php echo $event["lieu"]; ?></p>
 
-        <p>Catégorie : <?php echo $event["categorie"]; ?></p>
+            <p>Organisateur : <?php echo $event["association"]; ?></p>
 
-        <p>Organisateur : <?php echo $event["association"]; ?></p>
+            <?php if (isset($_SESSION["user_id"])) { ?>
 
-        <p>Capacité : <?php echo $event["capacite"]; ?></p>
+                <a href="evenements/event.php?id=<?php echo $event["id"]; ?>">
+                    Voir l'événement
+                </a>
 
-        <a href="evenements/event.php?id=<?php echo $event["id"]; ?>">
-            Voir l'événement
-        </a>
+            <?php } else { ?>
 
-        <?php
-        if (
-            isset($_SESSION["user_id"])
-            &&
-            (
-                $_SESSION["user_id"] == $event["organisateur_id"]
-                ||
-                $_SESSION["role"] == "admin"
-            )
-        ) {
-        ?>
+                <a href="connexion.php">
+                    Voir l'événement
+                </a>
 
-            <a href="evenements/update_event.php?id=<?php echo $event["id"]; ?>">
-                Modifier
-            </a>
+            <?php } ?>
 
-            <a href="evenements/delete_event.php?id=<?php echo $event["id"]; ?>">
-                Supprimer
-            </a>
+            <?php
+            if (
+                isset($_SESSION["user_id"])
+                &&
+                (
+                    $_SESSION["user_id"] == $event["organisateur_id"]
+                    ||
+                    $_SESSION["role"] == "admin"
+                )
+            ) {
+            ?>
 
-        <?php } ?>
+                <a href="evenements/update_event.php?id=<?php echo $event["id"]; ?>">
+                    Modifier
+                </a>
+
+                <a href="evenements/delete_event.php?id=<?php echo $event["id"]; ?>">
+                    Supprimer
+                </a>
+
+            <?php } ?>
+
+        </div>
+
+        <div class="event-right">
+
+            <?php if ($event["image"]) { ?>
+
+                <img
+                src="image/<?php echo $event["image"]; ?>"
+                class="event-image">
+
+            <?php } ?>
+
+        </div>
 
     </div>
 

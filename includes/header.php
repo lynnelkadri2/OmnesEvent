@@ -8,13 +8,16 @@ if (session_status() === PHP_SESSION_NONE) {
 <html lang="fr">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport"
     content="width=device-width, initial-scale=1.0">
 
     <title>OmnesEvent</title>
 
-<link rel="stylesheet" href="/css/style.css?v=2">
+    <link rel="stylesheet" href="/css/style.css?v=2">
+
 </head>
 
 <body>
@@ -29,27 +32,35 @@ if (session_status() === PHP_SESSION_NONE) {
 
         <?php if(isset($_SESSION["user_id"])) { ?>
 
-<?php
-if ($_SESSION["role"] === "organisateur"
-|| $_SESSION["role"] === "admin") {
-?>
+            <?php
+            if (
+                $_SESSION["role"] === "organisateur"
+                || $_SESSION["role"] === "admin"
+            ) {
+            ?>
 
-    <a href="http://omnesevent/evenements/create_event.php">
-        Créer un événement
-    </a>
+                <a href="http://omnesevent/evenements/create_event.php">
+                    Créer un événement
+                </a>
 
-<?php } ?>
+            <?php } ?>
 
-            <a href="/profil.php">
-                Profil
-            </a>
-        <?php if($_SESSION["role"] == "admin") { ?>
+            <?php if ($_SESSION["role"] === "participant") { ?>
 
-            <a href="http://omnesevent/admin/demandes_organisateurs.php">
-                Gestion
-            </a>
+                <a href="http://omnesevent/profil.php">
+                    Profil
+                </a>
 
-        <?php } ?>
+            <?php } ?>
+
+            <?php if($_SESSION["role"] == "admin") { ?>
+
+                <a href="http://omnesevent/admin/demandes_organisateurs.php">
+                    Gestion
+                </a>
+
+            <?php } ?>
+
             <a href="/deconnexion.php">
                 Déconnexion
             </a>

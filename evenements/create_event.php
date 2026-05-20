@@ -28,11 +28,23 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $association = $_SESSION["association"];
     }
 
+    $image = null;
+
+    if (!empty($_FILES["image"]["name"])) {
+
+        $image = time() . "_" . basename($_FILES["image"]["name"]);
+
+        move_uploaded_file(
+            $_FILES["image"]["tmp_name"],
+            "../image/" . $image
+        );
+    }
+
     $organisateur_id = $_SESSION["user_id"];
 
     $sql = "INSERT INTO events
-    (titre, description, date_event, lieu, capacite, categorie, association, organisateur_id)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+    (titre, description, date_event, lieu, capacite, categorie, association, image, organisateur_id)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
     $stmt = $pdo->prepare($sql);
 
@@ -44,6 +56,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $capacite,
         $categorie,
         $association,
+        $image,
         $organisateur_id
     ]);
 
@@ -57,7 +70,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <p><?php echo $message; ?></p>
 
-<form action="" method="POST" class="event-form">
+<form action="" method="POST" enctype="multipart/form-data" class="event-form">
 
     <input type="text" name="titre" placeholder="Titre" required>
 
@@ -86,12 +99,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <?php } else { ?>
 
-        <p>
-            Association :
-            <?php echo $_SESSION["association"]; ?>
-        </p>
+        <p>Association : <?php echo $_SESSION["association"]; ?></p>
 
     <?php } ?>
+
+    <input type="file" name="image" accept="image/*">
 
     <button type="submit">Créer</button>
 
