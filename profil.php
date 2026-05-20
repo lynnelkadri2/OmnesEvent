@@ -116,9 +116,9 @@ $historique = $stmt->fetchAll();
                 Annuler
             </a>
 
-            <a href="#">
-                Voir mon billet
-            </a>
+            <a href="billet.php?event_id=<?php echo $billet["id"]; ?>">
+    Voir mon billet
+</a>
 
         </div>
 

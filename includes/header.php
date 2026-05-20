@@ -8,7 +8,6 @@ if (session_status() === PHP_SESSION_NONE) {
 <html lang="fr">
 
 <head>
-
     <meta charset="UTF-8">
 
     <meta name="viewport"
@@ -17,7 +16,6 @@ if (session_status() === PHP_SESSION_NONE) {
     <title>OmnesEvent</title>
 
     <link rel="stylesheet" href="/css/style.css?v=2">
-
 </head>
 
 <body>
@@ -26,7 +24,11 @@ if (session_status() === PHP_SESSION_NONE) {
 
     <h2>OmnesEvent</h2>
 
-    <nav>
+    <button class="burger" onclick="toggleMenu()">
+    ☰
+</button>
+
+    <nav id="menu">
 
         <a href="/index.php">Accueil</a>
 
@@ -75,3 +77,9 @@ if (session_status() === PHP_SESSION_NONE) {
     </nav>
 
 </header>
+
+<script>
+function toggleMenu() {
+    document.getElementById("menu").classList.toggle("active");
+}
+</script>
