@@ -13,9 +13,7 @@ body{
 header{
     background-color: #1f1f1f;
     color: white;
-
     padding: 15px 30px;
-
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -36,6 +34,22 @@ nav a:hover{
     color: #ff4d4d;
 }
 
+.burger{
+    display: none;
+    background-color: #8b0000;
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.burger:hover{
+    background-color: #b30000;
+}
+
 h1{
     margin: 30px;
     color: #8b0000;
@@ -49,119 +63,12 @@ p{
     margin: 10px 30px;
 }
 
-.event-card{
-    background-color: white;
-
-    width: 80%;
-
-    margin: 30px auto;
-
-    padding: 25px;
-
-    border-radius: 15px;
-
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-}
-
-.event-card h3{
-    margin-bottom: 15px;
-    color: #8b0000;
-}
-
-.event-card a{
-    display: inline-block;
-
-    margin-top: 15px;
-
-    text-decoration: none;
-
-    background-color: #8b0000;
-
-    color: white;
-
-    padding: 10px 20px;
-
-    border-radius: 8px;
-}
-
-.event-card a:hover{
-    background-color: #b30000;
-}
-.event-form{
-    background-color: white;
-
-    width: 60%;
-
-    margin: 40px auto;
-
-    padding: 30px;
-
-    border-radius: 15px;
-
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-}
-
-.event-form input,
-.event-form textarea{
-    width: 100%;
-
-    padding: 12px;
-
-    margin-top: 10px;
-
-    border: 1px solid #ccc;
-
-    border-radius: 8px;
-
-    font-size: 16px;
-}
-
-.event-form button{
-    margin-top: 20px;
-
-    background-color: #8b0000;
-
-    color: white;
-
-    border: none;
-
-    padding: 12px 20px;
-
-    border-radius: 8px;
-
-    cursor: pointer;
-
-    font-size: 16px;
-}
-
-.event-form button:hover{
-    background-color: #b30000;
-}
-.event-detail{
-    background-color: white;
-    width: 70%;
-    margin: 40px auto;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-}
-
-.event-detail button{
-    background-color: #8b0000;
-    color: white;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 8px;
-    cursor: pointer;
-}
 .filters{
-    width: 80%;
-    margin: 20px auto;
-
-    display: flex;
-    justify-content: center;
+    width: 100% !important;
+    margin: 30px 0 !important;
+    display: flex !important;
+    justify-content: center !important;
     align-items: center;
-
     gap: 15px;
     flex-wrap: wrap;
 }
@@ -181,22 +88,105 @@ p{
     color: white;
 }
 
-.event-card form{
-    margin-top: 15px;
+.event-card{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    padding: 20px;
+    border-radius: 20px;
+    margin: 25px auto;
+    width: 90%;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    gap: 30px;
 }
 
-.event-card button{
+.event-card h3{
+    margin-bottom: 15px;
+    color: #8b0000;
+}
+
+.event-card a{
+    display: inline-block;
+    margin-top: 15px;
+    text-decoration: none;
+    background-color: #8b0000;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+}
+
+.event-card a:hover{
+    background-color: #b30000;
+}
+
+.event-left{
+    flex: 1;
+}
+
+.event-right{
+    width: 320px;
+}
+
+.event-image{
+    width: 100%;
+    max-height: 500px;
+    object-fit: contain;
+    border-radius: 15px;
+    background-color: #f5f5f5;
+}
+
+.event-form{
+    background-color: white;
+    width: 60%;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.event-form input,
+.event-form textarea,
+.event-form select{
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.event-form button,
+.event-detail button,
+.event-card button,
+.auth-form button{
     background-color: #8b0000;
     color: white;
     border: none;
-    padding: 10px 15px;
+    padding: 12px 20px;
     border-radius: 8px;
     cursor: pointer;
-    margin-right: 10px;
+    font-size: 16px;
 }
 
-.event-card button:hover{
+.event-form button:hover,
+.event-detail button:hover,
+.event-card button:hover,
+.auth-form button:hover{
     background-color: #b30000;
+}
+
+.event-detail{
+    background-color: white;
+    width: 70%;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.event-card form{
+    margin-top: 15px;
 }
 
 .event-card textarea{
@@ -230,17 +220,6 @@ p{
 
 .auth-form button{
     width: 100%;
-    background-color: #8b0000;
-    color: white;
-    border: none;
-    padding: 12px;
-    border-radius: 8px;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-.auth-form button:hover{
-    background-color: #b30000;
 }
 
 .auth-form p{
@@ -253,45 +232,6 @@ p{
     font-weight: bold;
 }
 
-.event-card{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    background-color: white;
-
-    padding: 20px;
-
-    border-radius: 20px;
-
-    margin: 25px auto;
-
-    width: 90%;
-
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-
-    gap: 30px;
-}
-
-.event-left{
-    flex: 1;
-}
-
-.event-right{
-    width: 320px;
-}
-
-.event-image{
-    width: 100%;
-    max-height: 500px;
-
-    object-fit: contain;
-
-    border-radius: 15px;
-
-    background-color: #f5f5f5;
-}
-
 @media screen and (max-width: 768px){
 
     header{
@@ -300,7 +240,9 @@ p{
     }
 
     .burger{
-        display: block;
+        display: flex;
+        justify-content: center;
+        align-items: center;
         margin-left: auto;
     }
 
@@ -310,6 +252,10 @@ p{
         flex-direction: column;
         align-items: flex-start;
         margin-top: 20px;
+        background-color: white;
+        padding: 15px;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     }
 
     nav.active{
@@ -317,10 +263,40 @@ p{
     }
 
     nav a{
-        display: block;
+        color: #1f1f1f;
         width: 100%;
-        margin: 8px 0;
-        padding: 12px 0;
-        font-size: 18px;
+        padding: 12px;
+        margin: 5px 0;
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+
+    nav a:hover{
+        background-color: #f3f3f3;
+        color: #8b0000;
+    }
+
+    .event-card{
+        flex-direction: column;
+        width: 92%;
+    }
+
+    .event-right{
+        width: 100%;
+    }
+
+    .event-image{
+        width: 100%;
+        max-height: 300px;
+        object-fit: contain;
+    }
+
+    .event-form,
+    .event-detail{
+        width: 90%;
+    }
+
+    h1, h2{
+        text-align: center;
     }
 }

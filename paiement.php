@@ -60,7 +60,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <?php include("includes/header.php"); ?>
 
-<h1>Paiement simulé</h1>
+<h1>Paiement sécurisé</h1>
 
 <div class="event-detail">
 
@@ -68,7 +68,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <p>Prix : <?php echo $event["prix"]; ?> €</p>
 
-    <p>Mode test : aucun vrai paiement ne sera effectué.</p>
+    
 
     <form method="POST">
         <button type="submit">

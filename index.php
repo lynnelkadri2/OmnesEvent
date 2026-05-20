@@ -44,7 +44,7 @@ $events = $stmt->fetchAll();
 
 <?php if (isset($_SESSION["user_id"])) { ?>
 
-    <p>Bonjour <?php echo $_SESSION["prenom"]; ?> 👋</p>
+    <p>Bonjour <?php echo $_SESSION["prenom"]; ?> </p>
 
 <?php } ?>
 

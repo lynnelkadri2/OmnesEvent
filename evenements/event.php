@@ -71,6 +71,16 @@ $participants = $stmt->fetchAll();
     <p>Date : <?php echo $event["date_event"]; ?></p>
 
     <p>Lieu : <?php echo $event["lieu"]; ?></p>
+    <p>
+                Prix :
+                <?php
+                if ($event["prix"] == 0) {
+                    echo "Gratuit";
+                } else {
+                    echo $event["prix"] . " €";
+                }
+                ?>
+            </p>
 
     <p>Catégorie : <?php echo $event["categorie"]; ?></p>
 
