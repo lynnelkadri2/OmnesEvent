@@ -1,4 +1,6 @@
 <?php
+session_start();
+
 include("config/db.php");
 
 $message = "";
@@ -49,27 +51,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         ]);
 
         if ($role === "organisateur") {
-    header("Location: connexion.php?attente=1");
-    exit();
-} else {
-    header("Location: connexion.php?success=1");
-    exit();
-}
+            header("Location: connexion.php?attente=1");
+            exit();
+        } else {
+            header("Location: connexion.php?success=1");
+            exit();
+        }
     }
 }
 ?>
-
-<!DOCTYPE html>
-<html lang="fr">
-
-<head>
-    <meta charset="UTF-8">
-    <title>Inscription</title>
-
-    <link rel="stylesheet" href="css/style.css">
-</head>
-
-<body>
 
 <?php include("includes/header.php"); ?>
 
